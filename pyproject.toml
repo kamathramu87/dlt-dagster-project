@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dlt-dagster-project"
+version = "0.1.0"
+description = "dlt + Dagster pipeline for ingesting GitHub issues into DuckDB"
+requires-python = ">=3.10"
+dependencies = [
+    "dlt[duckdb]>=1.0",
+    "dagster>=1.7",
+    "dagster-webserver>=1.7",
+    "dagster-dlt>=0.24",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "responses>=0.25",
+]
+
+[tool.setuptools.packages.find]
+include = ["pipelines*", "resources*", "assets*", "jobs*", "sensors*", "config*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+data/
+.tmp_dagster_home_*
+*.egg-info
+.env
+.env.*
+k8s/
+docker/
+tests/

@@ -1,0 +1,25 @@
+services:
+  webserver:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - duckdb-data:/app/data
+    env_file:
+      - ../.env
+    command: ["dagster-webserver", "-h", "0.0.0.0", "-p", "3000", "-f", "definitions.py"]
+
+  daemon:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    volumes:
+      - duckdb-data:/app/data
+    env_file:
+      - ../.env
+    command: ["dagster-daemon", "run"]
+
+volumes:
+  duckdb-data:

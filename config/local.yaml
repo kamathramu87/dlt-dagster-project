@@ -1,0 +1,4 @@
+# Dagster run config for local development
+resources:
+  dlt:
+    config: {}

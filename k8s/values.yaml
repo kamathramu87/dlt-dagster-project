@@ -1,0 +1,79 @@
+# Dagster Helm chart values for local Kubernetes (kind/minikube)
+# Chart: https://github.com/dagster-io/dagster/tree/master/helm/dagster
+
+dagsterWebserver:
+  replicaCount: 1
+  service:
+    type: ClusterIP
+    port: 80
+  # Mount DuckDB PVC on webserver for viewing data
+  volumes:
+    - name: duckdb-data
+      persistentVolumeClaim:
+        claimName: duckdb-data-pvc
+  volumeMounts:
+    - name: duckdb-data
+      mountPath: /app/data
+
+dagsterDaemon:
+  # Mount DuckDB PVC on daemon so scheduled runs can write data
+  volumes:
+    - name: duckdb-data
+      persistentVolumeClaim:
+        claimName: duckdb-data-pvc
+  volumeMounts:
+    - name: duckdb-data
+      mountPath: /app/data
+
+runLauncher:
+  type: K8sRunLauncher
+  config:
+    k8sRunLauncher:
+      envVars:
+        - GITHUB_TOKEN
+        - DLT_DESTINATION
+      volumes:
+        - name: duckdb-data
+          persistentVolumeClaim:
+            claimName: duckdb-data-pvc
+      volumeMounts:
+        - name: duckdb-data
+          mountPath: /app/data
+
+dagster-user-deployments:
+  enabled: true
+  deployments:
+    - name: dlt-dagster
+      image:
+        repository: dlt-dagster
+        tag: latest
+        pullPolicy: IfNotPresent
+      dagsterApiGrpcArgs:
+        - "-f"
+        - "definitions.py"
+      port: 4000
+      envVars:
+        - name: GITHUB_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: dagster-secrets
+              key: github-token
+        - name: DLT_DESTINATION
+          value: "duckdb"
+      volumes:
+        - name: duckdb-data
+          persistentVolumeClaim:
+            claimName: duckdb-data-pvc
+      volumeMounts:
+        - name: duckdb-data
+          mountPath: /app/data
+
+# PostgreSQL subchart for Dagster's run/event/schedule storage
+postgresql:
+  enabled: true
+  postgresqlUsername: dagster
+  postgresqlPassword: dagster
+  postgresqlDatabase: dagster
+  persistence:
+    enabled: true
+    size: 1Gi

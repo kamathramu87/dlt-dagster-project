@@ -1,0 +1,9 @@
+assets:
+  - name: dlt_issues
+    owner: dlt-hub
+    repo: dlt
+    group: github
+  - name: airflow_issues
+    owner: apache
+    repo: airflow
+    group: github

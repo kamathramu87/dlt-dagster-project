@@ -1,0 +1,13 @@
+# Dagster run config for cloud deployment
+# Swap destination to BigQuery, Snowflake, or Redshift:
+#
+# Example for BigQuery:
+#   Set DLT destination to "bigquery" and configure credentials
+#   via environment variables or .dlt/secrets.toml
+#
+# Example for Snowflake:
+#   Set DLT destination to "snowflake" and configure credentials
+#
+resources:
+  dlt:
+    config: {}
