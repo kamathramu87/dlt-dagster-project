@@ -30,15 +30,23 @@ runLauncher:
   config:
     k8sRunLauncher:
       envVars:
-        - GITHUB_TOKEN
         - DLT_DESTINATION
       volumes:
         - name: duckdb-data
           persistentVolumeClaim:
             claimName: duckdb-data-pvc
+        - name: secrets-store
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: vault-dagster-secrets
       volumeMounts:
         - name: duckdb-data
           mountPath: /app/data
+        - name: secrets-store
+          mountPath: /mnt/secrets
+          readOnly: true
 
 dagster-user-deployments:
   enabled: true
@@ -52,21 +60,24 @@ dagster-user-deployments:
         - "-f"
         - "definitions.py"
       port: 4000
-      envVars:
-        - name: GITHUB_TOKEN
-          valueFrom:
-            secretKeyRef:
-              name: dagster-secrets
-              key: github-token
-        - name: DLT_DESTINATION
-          value: "duckdb"
+      env:
+        DLT_DESTINATION: "duckdb"
       volumes:
         - name: duckdb-data
           persistentVolumeClaim:
             claimName: duckdb-data-pvc
+        - name: secrets-store
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: vault-dagster-secrets
       volumeMounts:
         - name: duckdb-data
           mountPath: /app/data
+        - name: secrets-store
+          mountPath: /mnt/secrets
+          readOnly: true
 
 # PostgreSQL subchart for Dagster's run/event/schedule storage
 postgresql:

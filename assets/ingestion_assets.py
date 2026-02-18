@@ -13,6 +13,15 @@ from pipelines.github_pipeline import github_issues_source
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_PATH = PROJECT_ROOT / "config" / "assets.yaml"
+SECRETS_DIR = Path("/mnt/secrets")
+
+
+def _read_secret(name: str, default: str = "") -> str:
+    """Read a secret from CSI-mounted file, falling back to env var."""
+    secret_file = SECRETS_DIR / name
+    if secret_file.is_file():
+        return secret_file.read_text().strip()
+    return os.environ.get(name, default)
 
 
 class PrefixedDltTranslator(DagsterDltTranslator):
@@ -33,7 +42,7 @@ def _make_asset(entry: dict):
         dlt_source=github_issues_source(
             owner=entry["owner"],
             repo=entry["repo"],
-            access_token=os.environ.get("GITHUB_TOKEN", ""),
+            access_token=_read_secret("GITHUB_TOKEN"),
         ),
         dlt_pipeline=dlt.pipeline(
             pipeline_name=entry["name"],
