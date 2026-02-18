@@ -1,5 +1,0 @@
-2026-02-17 21:34:53 +0100 - dagster - DEBUG - __ASSET_JOB - 3b1973da-301b-4dfb-9cfc-0728d6891c31 - 8815 - LOGS_CAPTURED - Started capturing logs in process (pid: 8815).
-2026-02-17 21:34:53 +0100 - dagster - DEBUG - __ASSET_JOB - 3b1973da-301b-4dfb-9cfc-0728d6891c31 - 8815 - github_issues - STEP_START - Started execution of step "github_issues".
-2026-02-17 21:34:54 +0100 - dagster - DEBUG - __ASSET_JOB - 3b1973da-301b-4dfb-9cfc-0728d6891c31 - 8815 - github_issues - STEP_OUTPUT - Yielded output "dlt_github_issues_source_issues" of type "Nothing". (Type check passed).
-2026-02-17 21:34:54 +0100 - dagster - DEBUG - __ASSET_JOB - 3b1973da-301b-4dfb-9cfc-0728d6891c31 - 8815 - github_issues - ASSET_MATERIALIZATION - Materialized value dlt_github_issues_source_issues.
-2026-02-17 21:34:54 +0100 - dagster - DEBUG - __ASSET_JOB - 3b1973da-301b-4dfb-9cfc-0728d6891c31 - 8815 - github_issues - STEP_SUCCESS - Finished execution of step "github_issues" in 586ms.

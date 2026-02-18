@@ -1,6 +1,0 @@
-assets
-config
-jobs
-pipelines
-resources
-sensors
