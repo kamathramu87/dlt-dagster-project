@@ -35,8 +35,19 @@ class PrefixedDltTranslator(DagsterDltTranslator):
         return AssetKey([self._prefix, resource.name])
 
 
+def _build_k8s_op_tags(k8s_config: dict) -> dict:
+    """Build dagster-k8s/config op_tags from a k8s config block."""
+    container_config: dict = {}
+    if "image" in k8s_config:
+        container_config["image"] = k8s_config["image"]
+    if "resources" in k8s_config:
+        container_config["resources"] = k8s_config["resources"]
+    return {"dagster-k8s/config": {"container_config": container_config}}
+
+
 def _make_asset(entry: dict):
     """Factory that creates a dlt_assets-decorated function for one config entry."""
+    op_tags = _build_k8s_op_tags(entry["k8s"]) if "k8s" in entry else None
 
     @dlt_assets(
         dlt_source=github_issues_source(
@@ -52,6 +63,7 @@ def _make_asset(entry: dict):
         name=entry["name"],
         group_name=entry.get("group", "github"),
         dagster_dlt_translator=PrefixedDltTranslator(entry["name"]),
+        op_tags=op_tags,
     )
     def _asset(context: AssetExecutionContext, dlt: DagsterDltResource):
         yield from dlt.run(context=context)

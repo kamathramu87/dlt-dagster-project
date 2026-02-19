@@ -12,6 +12,8 @@ dependencies = [
     "dagster>=1.7",
     "dagster-webserver>=1.7",
     "dagster-dlt>=0.24",
+    "dagster-k8s>=0.23",
+    "dagster-postgres>=0.23",
     "pydantic>=2.0",
     "pyyaml>=6.0",
 ]

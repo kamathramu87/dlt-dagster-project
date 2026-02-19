@@ -29,8 +29,12 @@ runLauncher:
   type: K8sRunLauncher
   config:
     k8sRunLauncher:
+      image:
+        repository: dlt-dagster
+        tag: "82707de"
+        pullPolicy: IfNotPresent
       envVars:
-        - DLT_DESTINATION
+        - DLT_DESTINATION=duckdb
       volumes:
         - name: duckdb-data
           persistentVolumeClaim:
@@ -54,7 +58,7 @@ dagster-user-deployments:
     - name: dlt-dagster
       image:
         repository: dlt-dagster
-        tag: latest
+        tag: "82707de"
         pullPolicy: IfNotPresent
       dagsterApiGrpcArgs:
         - "-f"

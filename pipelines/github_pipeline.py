@@ -1,6 +1,5 @@
 """dlt source and pipeline for ingesting GitHub issues."""
 
-import os
 from typing import Iterator
 
 import dlt
@@ -40,7 +39,8 @@ def github_issues_source(
         """Yield GitHub issues, paginated via Link headers."""
         headers = {"Accept": "application/vnd.github+json"}
         if access_token:
-            headers["Authorization"] = f"Bearer {access_token}"
+            pass
+            # headers["Authorization"] = f"Bearer {access_token}"
 
         url = f"https://api.github.com/repos/{owner}/{repo}/issues"
         params = {

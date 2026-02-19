@@ -83,15 +83,11 @@ vault-configure: ## Configure Vault K8s auth and seed initial secret
 		vault write auth/kubernetes/config \
 			kubernetes_host="https://$$KUBERNETES_PORT_443_TCP_ADDR:443"'
 	@echo "Creating Vault policy for dagster..."
-	kubectl exec vault-0 --context $(CONTEXT) -- sh -c ' \
-		vault policy write dagster - <<POLICY
-path "secret/data/dagster/*" {
-  capabilities = ["read"]
-}
-POLICY'
+	printf 'path "secret/data/dagster/*" {\n  capabilities = ["read"]\n}\n' | \
+		kubectl exec -i vault-0 --context $(CONTEXT) -- vault policy write dagster -
 	@echo "Creating Vault role for dagster service account..."
 	kubectl exec vault-0 --context $(CONTEXT) -- vault write auth/kubernetes/role/dagster \
-		bound_service_account_names="*" \
+		bound_service_account_names="dagster,dagster-dagster-user-deployments-user-deployments,default" \
 		bound_service_account_namespaces=$(NAMESPACE) \
 		policies=dagster \
 		ttl=1h

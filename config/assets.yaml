@@ -3,7 +3,19 @@ assets:
     owner: dlt-hub
     repo: dlt
     group: github
+    k8s:
+      image: "dlt-dagster:82707de"
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "256Mi"
+        limits:
+          cpu: "1"
+          memory: "1Gi"
+
   - name: airflow_issues
     owner: apache
     repo: airflow
     group: github
+    k8s:
+      image: "dlt-dagster-airflow:latest"
