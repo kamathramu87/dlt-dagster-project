@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Dagster Dev",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "dagster", "dev", "-f", "definitions.py"],
+      "port": 3000,
+      "autoPort": false
+    },
+    {
+      "name": "Docker Compose",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["compose", "-f", "docker/docker-compose.yml", "up"],
+      "port": 3000,
+      "autoPort": false
+    }
+  ]
+}
